@@ -1,0 +1,5 @@
+flask
+opencv-python
+mediapipe
+numpy<2.0.0
+scikit-learn

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username"><br>
+        <img id="video-feed" src="{{ url_for('video_feed') }}"><br><br>
+        <button onclick="startRec()">Start Identity Check</button>
+        <button onclick="stopRec()">Login</button>
+        <p id="status"></p>
+        <div style="border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+    <p>Data Collection Mode:</p>
+    <button onclick="stopRec(1)" style="background: green;">Finish (I am the Real User)</button>
+    <button onclick="stopRec(0)" style="background: red;">Finish (I am an Imposter)</button>
+</div>
+
+    </div>
+    <script>
+        function startRec() {
+            const user = document.getElementById('username').value;
+            fetch('/start_session', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mode: 'login', username: user})});
+            document.getElementById('status').innerText = "Analyzing... Perform your blink pattern!";
+        }
+        function stopRec(labelValue) {
+        fetch('/stop_session', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ label: labelValue }) // Send the label 1 or 0
+        })
+        .then(r => r.json())
+        .then(d => {
+            alert(d.status + " | " + d.info);
+            if(d.status === 'success') window.location.href = '/dashboard';
+        });
+        }
+    </script>
+</body>
+</html>

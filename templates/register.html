@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+    <div class="container">
+        <h2>Register Pattern</h2>
+        <input type="text" id="username" placeholder="Enter Username"><br>
+        <img id="video-feed" src="{{ url_for('video_feed') }}"><br><br>
+        <button onclick="startRec()">Start Recording Blinks</button>
+        <button onclick="stopRec()">Finish Registration</button>
+        <p id="status"></p>
+    </div>
+    <script>
+        function startRec() {
+            const user = document.getElementById('username').value;
+            if(!user) return alert("Username required");
+            fetch('/start_session', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mode: 'register', username: user})});
+            document.getElementById('status').innerText = "Recording... Blink your pattern now!";
+        }
+        function stopRec() {
+            fetch('/stop_session', {method: 'POST'}).then(r => r.json()).then(d => { alert(d.status); window.location.href='/'; });
+        }
+    </script>
+</body>
+</html>
